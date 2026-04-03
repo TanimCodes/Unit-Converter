@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-purple-200 via-pink-200 to-yellow-200 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-6 rounded-2xl shadow-2xl w-80 text-center">
+        <h2 class="text-xl font-bold mb-4 text-gray-700">Unit Converter</h2>
+
+        <label class="block mb-2 font-medium text-gray-600">Enter Value:</label>
+        <input type="text" id="valInput" placeholder="Enter number"
+            class="w-full p-2 border border-gray-300 rounded mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400">
+
+        <select id="unitSelect"
+            class="w-full p-2 border border-gray-300 rounded mb-3 focus:outline-none focus:ring-2 focus:ring-purple-400">
+            <option value="km">Kilometer (km)</option>
+            <option value="m">Meter (m)</option>
+            <option value="cm">Centimeter (cm)</option>
+            <option value="mm">Millimeter (mm)</option>
+        </select>
+
+        <p id="errorBox" class="text-red-500 mb-3"></p>
+
+        <hr class="mb-3 border-gray-300">
+
+        <h3 class="font-semibold mb-2 text-gray-700">Results:</h3>
+        <p>Kilometers: <b id="res-km">0</b> km</p>
+        <p>Meters: <b id="res-m">0</b> m</p>
+        <p>Centimeters: <b id="res-cm">0</b> cm</p>
+        <p>Millimeters: <b id="res-mm">0</b> mm</p>
+
+        <button id="convertBtn"
+            class="mt-4 w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg shadow transition duration-300">
+            Convert
+        </button>
+    </div>
+
+    <script>
+        const valInput = document.getElementById('valInput');
+        const unitSelect = document.getElementById('unitSelect');
+        const errorBox = document.getElementById('errorBox');
+        const resKm = document.getElementById('res-km');
+        const resM = document.getElementById('res-m');
+        const resCm = document.getElementById('res-cm');
+        const resMm = document.getElementById('res-mm');
+        const convertBtn = document.getElementById('convertBtn');
+
+        function convert() {
+            const val = parseFloat(valInput.value);
+            const unit = unitSelect.value;
+
+            if (valInput.value === "" || isNaN(val)) {
+                errorBox.textContent = "Please enter a valid number!";
+                clearResults();
+                return;
+            }
+
+            errorBox.textContent = "";
+
+            let meters = 0;
+            if (unit === 'km') meters = val * 1000;
+            else if (unit === 'm') meters = val;
+            else if (unit === 'cm') meters = val / 100;
+            else if (unit === 'mm') meters = val / 1000;
+
+            resKm.textContent = meters / 1000;
+            resM.textContent = meters;
+            resCm.textContent = meters * 100;
+            resMm.textContent = meters * 1000;
+        }
+
+        function clearResults() {
+            resKm.textContent = "0";
+            resM.textContent = "0";
+            resCm.textContent = "0";
+            resMm.textContent = "0";
+        }
+
+        // শুধু button চাপলে convert হবে
+        convertBtn.addEventListener('click', convert);
+    </script>
+
+</body>
+
+</html>
